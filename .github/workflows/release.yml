@@ -43,6 +43,12 @@ jobs:
                       assert len(path) == 3 and path[:2] == ('DEFENSES', 'TOOLTIPS') and path[2] in 'Armor Block Dodge Fortitude Madness Parry Physical Reflex Willpower Wounds'.split() and obj == '', path
           check(json.loads(pathlib.Path('lang/ru.json').read_text(encoding='utf-8'), object_pairs_hook=unique))
           PY
+          temp_dir=$(mktemp -d)
+          trap 'rm -rf "$temp_dir"' EXIT
+          curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/foundryvtt/crucible/32ef3c3656926bd547534786eb99bc5d262ca569/lang/en.json -o "$temp_dir/en.json"
+          curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/foundryvtt/crucible/32ef3c3656926bd547534786eb99bc5d262ca569/lang/ru.json -o "$temp_dir/system-ru.json"
+          curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/phenomen/foundry-vtt-ru/526fbaaa9c58d26749e98c27045fee3e12dd0793/public/i18n/systems/crucible.json -o "$temp_dir/ru-ru-crucible.json"
+          node scripts/check-localization.mjs "$temp_dir/en.json" "$temp_dir/system-ru.json" "$temp_dir/ru-ru-crucible.json"
           zip -X crucible-ru.zip module.json lang/ru.json
           unzip -t crucible-ru.zip
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
