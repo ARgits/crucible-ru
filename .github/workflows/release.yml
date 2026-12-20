@@ -49,7 +49,12 @@ jobs:
           curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/foundryvtt/crucible/32ef3c3656926bd547534786eb99bc5d262ca569/lang/ru.json -o "$temp_dir/system-ru.json"
           curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/phenomen/foundry-vtt-ru/526fbaaa9c58d26749e98c27045fee3e12dd0793/public/i18n/systems/crucible.json -o "$temp_dir/ru-ru-crucible.json"
           node scripts/check-localization.mjs "$temp_dir/en.json" "$temp_dir/system-ru.json" "$temp_dir/ru-ru-crucible.json"
-          zip -X crucible-ru.zip module.json lang/ru.json
+          curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/phenomen/foundry-vtt-ru/526fbaaa9c58d26749e98c27045fee3e12dd0793/public/compendium/crucible/crucible.rules.json -o "$temp_dir/ru-ru-rules.json"
+          curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/foundryvtt/crucible/32ef3c3656926bd547534786eb99bc5d262ca569/_source/rules/Equipment_e33DSvx0cfa7fey6.yml -o "$temp_dir/equipment.yml"
+          curl --fail --silent --show-error --retry 3 https://raw.githubusercontent.com/foundryvtt/crucible/32ef3c3656926bd547534786eb99bc5d262ca569/_source/rules/Exploration_exploration00000.yml -o "$temp_dir/exploration.yml"
+          node scripts/check-rule-supplement.mjs "$temp_dir/ru-ru-rules.json" "$temp_dir/equipment.yml" "$temp_dir/exploration.yml"
+          node --check scripts/register-compendium.mjs
+          zip -X crucible-ru.zip module.json lang/ru.json scripts/register-compendium.mjs compendium/crucible.rules.json
           unzip -t crucible-ru.zip
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           gh release create "$tag" module.json crucible-ru.zip --target "$GITHUB_SHA" --title "Crucible RU $version" --generate-notes
