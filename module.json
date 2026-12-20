@@ -1,8 +1,8 @@
 {
   "id": "crucible-ru",
   "title": "Crucible — дополнение к русскому переводу",
-  "description": "Русская локализация интерфейса Crucible 0.12.0. Дополняет и исправляет встроенный перевод.",
-  "version": "0.2.0",
+  "description": "Дополняет русский перевод ru-ru для Crucible 0.12.0 недостающими строками интерфейса.",
+  "version": "0.2.1",
   "authors": [
     {
       "name": "ARgits"
@@ -21,6 +21,16 @@
           "minimum": "0.12.0"
         }
       }
+    ],
+    "requires": [
+      {
+        "id": "ru-ru",
+        "type": "module",
+        "manifest": "https://github.com/phenomen/foundry-vtt-ru/releases/download/release-v14/module.json",
+        "compatibility": {
+          "minimum": "14.371.1"
+        }
+      }
     ]
   },
   "languages": [
@@ -32,5 +42,5 @@
   ],
   "url": "https://github.com/ARgits/crucible-ru",
   "manifest": "https://github.com/ARgits/crucible-ru/releases/latest/download/module.json",
-  "download": "https://github.com/ARgits/crucible-ru/releases/download/v0.2.0/crucible-ru.zip"
+  "download": "https://github.com/ARgits/crucible-ru/releases/download/v0.2.1/crucible-ru.zip"
 }
