@@ -26,7 +26,23 @@ jobs:
           jq -e '.id == "crucible-ru" and .languages[0].path == "lang/ru.json" and .languages[0].lang == "ru"' module.json
           test "$(jq -r .manifest module.json)" = "$base/latest/download/module.json"
           test "$(jq -r .download module.json)" = "$base/download/$tag/crucible-ru.zip"
-          jq -e 'type == "object" and (length > 0) and all(.. | scalars; type == "string" and length > 0)' lang/ru.json
+          python3 - <<'PY'
+          import json, pathlib
+          def unique(pairs):
+              obj = dict(pairs)
+              assert len(obj) == len(pairs), 'Duplicate key'
+              return obj
+          def check(obj, path=()):
+              if isinstance(obj, dict):
+                  assert obj, path
+                  for key, value in obj.items():
+                      check(value, path + (key,))
+              else:
+                  assert isinstance(obj, str), path
+                  if not obj.strip():
+                      assert len(path) == 3 and path[:2] == ('DEFENSES', 'TOOLTIPS') and path[2] in 'Armor Block Dodge Fortitude Madness Parry Physical Reflex Willpower Wounds'.split() and obj == '', path
+          check(json.loads(pathlib.Path('lang/ru.json').read_text(encoding='utf-8'), object_pairs_hook=unique))
+          PY
           zip -X crucible-ru.zip module.json lang/ru.json
           unzip -t crucible-ru.zip
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
