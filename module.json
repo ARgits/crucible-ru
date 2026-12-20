@@ -1,0 +1,36 @@
+{
+  "id": "crucible-ru",
+  "title": "Crucible — дополнение к русскому переводу",
+  "description": "Русские подсказки и игровые действия для Crucible 0.12.0.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "ARgits"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "crucible",
+        "type": "system",
+        "compatibility": {
+          "minimum": "0.12.0"
+        }
+      }
+    ]
+  },
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    }
+  ],
+  "url": "https://github.com/ARgits/crucible-ru",
+  "manifest": "https://github.com/ARgits/crucible-ru/releases/latest/download/module.json",
+  "download": "https://github.com/ARgits/crucible-ru/releases/download/v0.1.0/crucible-ru.zip"
+}
